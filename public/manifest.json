@@ -1,0 +1,9 @@
+{
+  "name": "Chandneshwar Vidyalaya School Management System",
+  "short_name": "Chandneshwar Vidyalaya",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#4f46e5",
+  "description": "Complete School Management System for Class 5th to 10th"
+}

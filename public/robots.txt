@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Allow: /online-admission
+Allow: /login
+Disallow: /dashboard
+Disallow: /admin/
+Disallow: /students/
+Disallow: /teachers/
+Disallow: /fees/
+Disallow: /reports/
+Disallow: /portal/
+
+Sitemap: http://127.0.0.1:8000/sitemap.xml
