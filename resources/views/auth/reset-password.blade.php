@@ -2,14 +2,14 @@
 @section('title', 'Set New Password — ' . \App\Models\SchoolSetting::getValue('school_name', 'Chandneshwar Vidyalaya, Chandanapuri Sangamner'))
 
 @section('content')
-<div class="min-h-screen flex items-center justify-center p-6 bg-[#f4f7fb] dark:bg-slate-950" x-data="{ showPass: false }">
+<div class="min-h-screen flex items-center justify-center p-6 bg-[#FAF8F4] dark:bg-[#121010]" x-data="{ showPass: false }">
     <div class="w-full max-w-md animate-fade-up">
-        <div class="sms-card p-8">
-            <div class="w-12 h-12 rounded-xl bg-navy-900 text-amber-400 flex items-center justify-center mb-4 shadow">
+        <div class="sms-card p-8 border-t-4 border-[#991B1B]">
+            <div class="w-12 h-12 rounded-xl bg-[#991B1B] text-[#F5C55B] flex items-center justify-center mb-4 shadow">
                 <i data-lucide="shield-check" class="w-6 h-6"></i>
             </div>
-            <h1 class="font-serif-title text-2xl font-bold text-[#0c2340] dark:text-white mb-1">Set New Password</h1>
-            <p class="text-xs text-slate-500 mb-5">Choose a strong new password (at least 8 characters).</p>
+            <h1 class="font-serif-title text-2xl font-bold text-[#171313] dark:text-white mb-1">Set New Password</h1>
+            <p class="text-xs text-stone-500 mb-5">Choose a strong new password (at least 8 characters).</p>
 
             @if($errors->any())
                 <div class="mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 text-xs text-rose-700 dark:text-rose-300">

@@ -291,11 +291,9 @@ class AuthController extends Controller
         $resetUrl = route('password.reset', ['token' => $plainToken, 'email' => $user->email]);
         AuditService::log('password_reset_requested', User::class, $user->id);
 
-        $response = back()->with('status', 'Password reset link generated! Use the button below to set your new password.');
-        if (app()->isLocal()) {
-            $response->with('reset_url', $resetUrl);
-        }
-        return $response;
+        return back()
+            ->with('status', 'Password reset link generated! Use the button below to set your new password.')
+            ->with('reset_url', $resetUrl);
     }
 
     public function showResetPassword(Request $request, string $token)
