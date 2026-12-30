@@ -39,9 +39,8 @@ class AttendanceController extends Controller
         $minPct = (float) SchoolSetting::getValue('min_attendance_percentage', 75);
         $lowAttendanceStudents = Student::where('status', 'active')
             ->withCount(['attendances as total_days', 'attendances as present_days' => fn ($q) => $q->whereIn('status', ['present', 'late'])])
-            ->having('total_days', '>', 0)
             ->get()
-            ->filter(fn ($s) => (($s->present_days / $s->total_days) * 100) < $minPct)
+            ->filter(fn ($s) => $s->total_days > 0 && (($s->present_days / $s->total_days) * 100) < $minPct)
             ->take(10);
 
         $corrections = AttendanceCorrection::with(['student', 'attendance'])->where('status', 'pending')->latest()->get();
