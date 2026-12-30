@@ -23,7 +23,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         bcmath \
         xml \
         gd \
-    && a2enmod rewrite \
+    && a2enmod rewrite deflate expires headers \
     && rm -rf /var/lib/apt/lists/*
 
 # Point Apache DocumentRoot to Laravel's public/ directory

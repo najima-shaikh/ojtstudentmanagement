@@ -7,9 +7,26 @@ PORT="${PORT:-8080}"
 sed -i "s/Listen 80/Listen ${PORT}/g" /etc/apache2/ports.conf
 sed -i "s/<VirtualHost \*:80>/<VirtualHost *:${PORT}>/g" /etc/apache2/sites-available/000-default.conf
 
-# Suppress Apache ServerName warning
-echo "ServerName localhost" > /etc/apache2/conf-available/servername.conf
-a2enconf servername >/dev/null 2>&1 || true
+# Suppress Apache ServerName warning + enable Gzip & long-term browser caching
+cat <<'EOF' > /etc/apache2/conf-available/perf.conf
+ServerName localhost
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType image/png "access plus 6 months"
+    ExpiresByType image/jpeg "access plus 6 months"
+    ExpiresByType image/webp "access plus 6 months"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType video/mp4 "access plus 30 days"
+</IfModule>
+EOF
+a2enconf perf >/dev/null 2>&1 || true
 
 # Ensure storage link and writable permissions
 php artisan storage:link >/dev/null 2>&1 || true
