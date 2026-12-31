@@ -402,8 +402,9 @@
     <section id="home" class="relative h-[70vh] min-h-[460px] sm:h-[82vh] sm:min-h-[580px] lg:h-[90vh] flex items-end overflow-hidden bg-brand-ink">
         <div class="hero-video-wrap absolute inset-0 overflow-hidden" data-parallax="0.16" data-scale="1.05">
             @if(file_exists(public_path('videos/hero-campus.mp4')))
-                <!-- Local HTML5 Video: Instant playback, zero controls, zero play/pause overlays -->
-                <video autoplay muted loop playsinline preload="auto"
+                <!-- Local HTML5 Video: Instant poster paint, zero controls, smooth background streaming -->
+                <video autoplay muted loop playsinline preload="metadata"
+                       poster="{{ asset('images/campus-hero-chandneshwar.jpg') }}"
                        class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none">
                     <source src="{{ asset('videos/hero-campus.mp4') }}?v={{ filemtime(public_path('videos/hero-campus.mp4')) }}" type="video/mp4">
                 </video>

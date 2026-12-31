@@ -23,7 +23,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         bcmath \
         xml \
         gd \
+        opcache \
     && a2enmod rewrite deflate expires headers \
+    && { \
+        echo 'opcache.enable=1'; \
+        echo 'opcache.memory_consumption=128'; \
+        echo 'opcache.interned_strings_buffer=16'; \
+        echo 'opcache.max_accelerated_files=10000'; \
+        echo 'opcache.validate_timestamps=0'; \
+        echo 'opcache.revalidate_freq=0'; \
+    } > /usr/local/etc/php/conf.d/opcache-recommended.ini \
     && rm -rf /var/lib/apt/lists/*
 
 # Point Apache DocumentRoot to Laravel's public/ directory

@@ -12,18 +12,29 @@ cat <<'EOF' > /etc/apache2/conf-available/perf.conf
 ServerName localhost
 
 <IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript application/json image/svg+xml
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml text/javascript application/javascript application/x-javascript application/json image/svg+xml
 </IfModule>
 
 <IfModule mod_expires.c>
     ExpiresActive On
     ExpiresByType text/css "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
     ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType application/x-javascript "access plus 1 year"
     ExpiresByType image/png "access plus 6 months"
     ExpiresByType image/jpeg "access plus 6 months"
     ExpiresByType image/webp "access plus 6 months"
     ExpiresByType image/x-icon "access plus 1 year"
     ExpiresByType video/mp4 "access plus 30 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|ico|png|jpg|jpeg|webp|svg|woff2)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "\.(mp4)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
 </IfModule>
 EOF
 a2enconf perf >/dev/null 2>&1 || true
